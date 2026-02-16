@@ -19,5 +19,12 @@ services:
     App\:
         resource: '../src/'
 
+    _instanceof:
+        App\Domains\Shipping\Interfaces\CarrierCalculatorInterface:
+            tags: [ 'app.shipping_carrier' ]
+
+    App\Domains\Shipping\Registry\CarrierRegistry:
+        arguments:
+            $calculators: !tagged_iterator app.shipping_carrier
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
